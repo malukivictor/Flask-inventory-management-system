@@ -12,27 +12,44 @@ OpenFoodFacts API. Prices are in Kenya Shillings (KES).
 - `cli.py` - command-line interface
 - `requirements.txt` - Python dependencies
 
+## Requirements
+
+- Python 3.9 or newer
+- Internet access (only needed for OpenFoodFacts lookups)
+
 ## Setup
 
 ```
+git clone https://github.com/malukivictor/Flask-inventory-management-system.git
+cd Flask-inventory-management-system
 python3 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
+On Ubuntu/WSL, if creating the virtual environment fails, run
+`sudo apt install python3-venv` first and try again.
+
 ## Run
 
-Start the server in one terminal:
+You need two terminals. In **each** one, go to the project folder and activate
+the virtual environment (`source .venv/bin/activate`). If you skip this in the
+second terminal, `python cli.py` fails with `ModuleNotFoundError: requests`.
+
+Terminal 1: start the server (it runs at http://127.0.0.1:5000):
 
 ```
 python app.py
 ```
 
-Start the CLI in a second terminal (with the virtual environment active):
+Terminal 2: start the CLI:
 
 ```
 python cli.py
 ```
+
+If the CLI prints "Server unreachable.", the server in Terminal 1 is not
+running.
 
 ## Routes
 
@@ -78,6 +95,4 @@ details you sent are used instead.
 6. Find a product on OpenFoodFacts and add it to the inventory
 0. Quit
 
-To try the OpenFoodFacts lookup, add an item with the barcode `6111246721278` .
-
-The CLI prints "Server unreachable." if the server is not running.
+To try the OpenFoodFacts lookup, add an item with the barcode `6111246721278`.
