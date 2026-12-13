@@ -17,6 +17,8 @@ OpenFoodFacts API. Prices are in Kenya Shillings (KES).
 - Python 3.9 or newer
 - Internet access (only needed for OpenFoodFacts lookups)
 
+Commands below use `python3`. On Windows, use `python` instead.
+
 ## Setup
 
 ```
@@ -24,7 +26,7 @@ git clone https://github.com/malukivictor/Flask-inventory-management-system.git
 cd Flask-inventory-management-system
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 ```
 
 On Ubuntu/WSL, if creating the virtual environment fails, run
@@ -34,22 +36,26 @@ On Ubuntu/WSL, if creating the virtual environment fails, run
 
 You need two terminals. In **each** one, go to the project folder and activate
 the virtual environment (`source .venv/bin/activate`). If you skip this in the
-second terminal, `python cli.py` fails with `ModuleNotFoundError: requests`.
+second terminal, `python3 cli.py` fails with `ModuleNotFoundError: requests`.
 
 Terminal 1: start the server (it runs at http://127.0.0.1:5000):
 
 ```
-python app.py
+python3 app.py
 ```
 
 Terminal 2: start the CLI:
 
 ```
-python cli.py
+python3 cli.py
 ```
 
 If the CLI prints "Server unreachable.", the server in Terminal 1 is not
 running.
+
+If the CLI fails with `ModuleNotFoundError: No module named 'requests'`, the
+virtual environment is not active or the packages were not installed. Activate
+it and run `python3 -m pip install -r requirements.txt` again.
 
 ## Routes
 
